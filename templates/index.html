@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LinkGuard – Malicious Link Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="title">🔗 LinkGuard</h1>
+        <p class="subtitle">AI-powered malicious link detection system</p>
+
+        <form action="/predict" method="POST" class="input-box">
+            <input type="text" name="url" placeholder="Paste any URL here..." required>
+            <button type="submit">Analyze Link</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result-box {{ color }}">
+            <h2>{{ prediction }}</h2>
+            <p>{{ message }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
